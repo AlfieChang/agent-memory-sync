@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/README.md
+!/memory.py
+!/test_memory.py
+!/schedule.ps1
+!/agent-instructions.md
