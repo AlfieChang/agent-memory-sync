@@ -88,3 +88,15 @@ python memory.py history 项目.示例站点
 - 采用单一 JSON 快照和追加式记录，单条正文最多 2000 字符，快照上限 16 MB。适合个人、小规模使用。历史不会自动清理。覆盖正文不会抹除旧内容。
 - 仓库格式独立，不能直接接入其他同步程序或旧版数据仓库。首次使用请用空仓库。不要手改队列、缓存或远端 JSON。
 - 在 Windows 下使用真实本地 Git 仓库进行测试。运行 `python -B -m unittest -v` 可复现测试。真实 SSH 环境、系统定时任务及助手加载情况需在目标机器另行验收。
+
+
+## 参与维护
+
+[Agent 协作规范](AGENTS.md) · [Git 工作流](docs/agent-workflow.md) · [贡献说明](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [安全与隐私](SECURITY.md)
+
+本地发布前按路径核对暂存区和敏感数据边界。以下命令仅检查代码仓库，不部署服务或变更远程设置。
+
+~~~sh
+python -B -X utf8 tools/test_check_repo.py -v
+python -B -X utf8 tools/check_repo.py --head
+~~~
